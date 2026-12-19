@@ -34,9 +34,9 @@
             Preencha o formulário abaixo.
         </p>
 
-        <form action="https://formspree.io/f/xwlbokew" method="POST">
-            
-            <input type="hidden" name="_next" value="https://github.io/jornalestacagoianianorte/jornaldaestaca">
+        <form id="form-contato" action="https://formspree.io" method="POST">
+
+            <!-- <input type="hidden" name="_next" value="https://github.io/jornalestacagoianianorte/jornaldaestaca"> -->
 
             <label for="nome">Nome</label>
             <input type="text" id="nome" name="nome" required>
@@ -79,6 +79,34 @@
     <footer>
         <p>&copy; 2025-2026 - Jornal da Estaca Goiânia Norte Brasil | criado por: Gelson Dias</p>
     </footer>
+
+<script>
+  const form = document.getElementById("form-contato");
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const dados = new FormData(form);
+
+    try {
+      const resposta = await fetch(form.action, {
+        method: form.method,
+        body: dados,
+        headers: {
+          "Accept": "application/json"
+        }
+      });
+
+      if (resposta.ok) {
+        window.location.href = "obrigado.html";
+      } else {
+        alert("Ocorreu um erro ao enviar a mensagem. Tente novamente.");
+      }
+    } catch (erro) {
+      alert("Erro de conexão. Verifique sua internet e tente novamente.");
+    }
+  });
+</script>
+
 </body>
 
 </html>
